@@ -1,0 +1,6 @@
+task: qa
+answer_format: json_letter
+user_suffix: "Please reason step by step. End with a JSON object like {\"answer\": \"A\"}."
+parser:
+  final_answer_markers:
+    - "\"answer\""

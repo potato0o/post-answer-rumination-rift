@@ -1,0 +1,29 @@
+# Prompt and decoding settings follow the Qwen3-14B model card:
+# https://huggingface.co/Qwen/Qwen3-14B
+model_id: Qwen/Qwen3-14B
+model_family: qwen3
+short_name: qwen3_14b
+official_source_url: https://huggingface.co/Qwen/Qwen3-14B
+chat_template_source: tokenizer.apply_chat_template
+trust_remote_code: true
+num_hidden_layers: 40
+
+system_prompt:
+  enabled: false
+  content: null
+
+thinking_mode:
+  enabled: true
+  method: enable_thinking_true
+
+generation:
+  do_sample: true
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 20
+  min_p: 0.0
+  max_new_tokens: 32768
+
+prompt_policy:
+  instruction_location: user
+  force_prefill: null

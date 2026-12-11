@@ -1,0 +1,27 @@
+# Prompt and decoding settings follow the DeepSeek-R1-Distill model card:
+# https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B
+model_id: deepseek-ai/DeepSeek-R1-Distill-Llama-8B
+model_family: deepseek_r1
+short_name: deepseek_r1_distill_llama_8b
+official_source_url: https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B
+chat_template_source: tokenizer.apply_chat_template
+trust_remote_code: true
+num_hidden_layers: 32
+
+system_prompt:
+  enabled: false
+  content: null
+
+thinking_mode:
+  enabled: true
+  method: force_prefill
+
+generation:
+  do_sample: true
+  temperature: 0.6
+  top_p: 0.95
+  max_new_tokens: 32768
+
+prompt_policy:
+  instruction_location: user
+  force_prefill: "<think>\n"

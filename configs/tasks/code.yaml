@@ -1,0 +1,6 @@
+task: code
+answer_format: python_code_block
+user_suffix: "Return only one Python code block."
+parser:
+  final_answer_markers:
+    - "```python"

@@ -1,0 +1,27 @@
+# Prompt and decoding settings follow the Phi-4-mini-reasoning model card:
+# https://huggingface.co/microsoft/Phi-4-mini-reasoning
+model_id: microsoft/Phi-4-mini-reasoning
+model_family: phi4_reasoning
+short_name: phi4_mini_reasoning
+official_source_url: https://huggingface.co/microsoft/Phi-4-mini-reasoning
+chat_template_source: tokenizer.apply_chat_template
+trust_remote_code: true
+num_hidden_layers: 32
+
+system_prompt:
+  enabled: false
+  content: null
+
+thinking_mode:
+  enabled: false
+  method: none
+
+generation:
+  do_sample: true
+  temperature: 0.8
+  top_p: 0.95
+  max_new_tokens: 32768
+
+prompt_policy:
+  instruction_location: user
+  force_prefill: null

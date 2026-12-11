@@ -1,0 +1,82 @@
+task: math
+answer_format: boxed
+user_suffix: "Please reason step by step, and put your final answer within \\boxed{}."
+
+dataset:
+  repo: openai/gsm8k
+  config: main
+  split: train
+  streaming: true
+  question_field: question
+  answer_field: answer
+  solution_field: answer
+  answer_final_delimiter: "####"
+  id_prefix: gsm8k_train
+
+parser:
+  final_answer_markers:
+    - "\\boxed"
+
+gates:
+  max_entropy: 0.5
+  max_entropy_hard: 0.8
+  answer_prefix_window: 25
+  reflection_window: 25
+  min_delta: 128
+  allow_plain_reasoning_without_think_tags_for_families:
+    - phi4_reasoning
+  answer_prefixes:
+    - "the answer is"
+    - "answer is"
+    - "total is"
+    - "result is"
+    - "in all"
+    - "in total"
+    - "altogether"
+    - "so"
+    - "overall"
+    - "therefore"
+    - "the final answer is"
+    - "final answer:"
+    - "answer:"
+    - "therefore, the answer is"
+    - "so the answer is"
+    - "thus, the answer is"
+    - "hence, the answer is"
+    - "we get the answer"
+    - "this gives the answer"
+    - "so our answer is"
+  reflection_markers:
+    - "wait"
+    - "let me check"
+    - "let's check"
+    - "verify"
+    - "double-check"
+    - "let me verify"
+    - "make sure"
+    - "actually"
+    - "however"
+    - "alternatively"
+    - "let me recalculate"
+    - "recompute"
+    - "check again"
+    - "but wait"
+    - "double check"
+    - "recheck"
+    - "re-check"
+    - "hold on"
+    - "to be sure"
+    - "let's see"
+    - "let's review"
+    - "actually"
+    - "hmm"
+    - "let me redo"
+  final_answer_markers:
+    - "\\boxed"
+    - "final answer"
+    - "answer:"
+    - "the answer is"
+    - "so the answer is"
+    - "thus, the answer is"
+    - "hence, the answer is"
+    - "we get the answer"

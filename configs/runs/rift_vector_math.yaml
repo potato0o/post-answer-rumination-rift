@@ -1,0 +1,32 @@
+run_name: rift_vector_math
+task: math
+target_accepted_traces: 500
+seed: 42
+models:
+  - deepseek_r1_distill_llama_8b
+  - phi4_mini_reasoning
+  - qwen3_8b
+  - qwen3_14b
+layers: all
+
+source:
+  prompts_path: data/prompts/gsm8k_train_2k.jsonl
+  max_prompt_records: 2000
+
+spans:
+  e_window: 5
+  e_guard: 1
+  r_window: 5
+  r_guard: 1
+  c_question_cap: 12
+  c_reasoning_cap: 12
+  c_answer_cap: 12
+
+vector:
+  content_rank: 0
+  beta: 0.2
+  eps: 1.0e-8
+
+activation_cache:
+  format: npz
+  dtype: float16
